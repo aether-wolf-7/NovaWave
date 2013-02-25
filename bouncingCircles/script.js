@@ -9,6 +9,8 @@ var x = 50,
 function executeFrame(){
   y++;
 
+  c.clearRect(0, 0, canv.width, canv.height);
+
   c.beginPath();
   c.arc(x, y, radius, 0, 2*Math.PI);
   c.closePath();
