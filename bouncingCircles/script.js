@@ -2,7 +2,8 @@
   var canv = document.getElementById('myCanvas'),
       c = canv.getContext('2d'),
       gravity = 0.1,
-      dampening = 0.99;
+      dampening = 0.99,
+      pullStrength = 0.01;
       
   var circle = {
     x: 50,
@@ -42,6 +43,15 @@
 
     requestAnimFrame(executeFrame);
   }
+
+  canv.addEventListener('mousedown', function(e){
+    var dx = e.pageX - circle.x,
+        dy = e.pageY - circle.y;
+
+    circle.vx += dx * pullStrength;
+    circle.vy += dy * pullStrength;
+
+  });
 
   // Start animation
   executeFrame();
