@@ -16,7 +16,8 @@ function executeFrame(){
   c.closePath();
   c.fill();
 
-  requestAnimFrame(executeFrame);
+  if(y < canv.height - radius)
+    requestAnimFrame(executeFrame);
 }
 
 // Start animation
