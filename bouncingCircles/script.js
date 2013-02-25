@@ -66,6 +66,8 @@
     c.fillStyle = 'rgba(255,255,255,0.05)';
     c.fillRect(0, 0, canv.width, canv.height);
 
+    executeInteraction();
+
     requestAnimFrame(executeFrame);
   }
 
@@ -84,18 +86,36 @@
     }
   }
 
+  var mouseDown = false,
+      mouseX, mouseY;
   canv.addEventListener('mousedown', function(e){
-    var dx, dy, i, circle;
+    mouseDown = true;
+    mouseX = e.pageX;
+    mouseY = e.pageY;
+  });
 
-    for(i = 0; i < numCircles; i++){
-      circle = circles[i];
-      dx = e.pageX - circle.x,
-      dy = e.pageY - circle.y,
-      circle.vx += dx * pullStrength;
-      circle.vy += dy * pullStrength;
+  canv.addEventListener('mouseup', function(e){
+    mouseDown = false;
+  });
+  canv.addEventListener('mousemove', function(e){
+    mouseX = e.pageX;
+    mouseY = e.pageY;
+  });
+
+  function executeInteraction(){
+    if(mouseDown){
+      var dx, dy, i, circle;
+
+      for(i = 0; i < numCircles; i++){
+        circle = circles[i];
+        dx = mouseX - circle.x;
+        dy = mouseY - circle.y;
+        circle.vx += dx * pullStrength;
+        circle.vy += dy * pullStrength;
+      }
     }
 
-  });
+  }
 
   // Start animation
   executeFrame();
