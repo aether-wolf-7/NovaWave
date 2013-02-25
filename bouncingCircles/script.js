@@ -1,7 +1,7 @@
 (function(){
   var canv = document.getElementById('myCanvas'),
       c = canv.getContext('2d'),
-      gravity = 0.1;
+      gravity = 0.01;
       
   var circle = {
     x: 50,
@@ -18,7 +18,13 @@
     circle.x += circle.vx;
     circle.y += circle.vy;
 
+    // Increment Gravity
     circle.vy += gravity;
+
+    if(circle.y + circle.radius > canv.height){
+      circle.vy = -Math.abs(circle.vy);
+    }
+
 
     c.clearRect(0, 0, canv.width, canv.height);
 
