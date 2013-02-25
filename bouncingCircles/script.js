@@ -1,7 +1,8 @@
 (function(){
   var canv = document.getElementById('myCanvas'),
       c = canv.getContext('2d'),
-      gravity = 0.01;
+      gravity = 0.1,
+      dampening = 0.99;
       
   var circle = {
     x: 50,
@@ -21,10 +22,15 @@
     // Increment Gravity
     circle.vy += gravity;
 
+    // Slow it down
+    circle.vy *= dampening;
+    circle.vx *= dampening;
+
+    // Bounce
     if(circle.y + circle.radius > canv.height){
+      circle.y = canv.height - circle.radius;
       circle.vy = -Math.abs(circle.vy);
     }
-
 
     c.clearRect(0, 0, canv.width, canv.height);
 
