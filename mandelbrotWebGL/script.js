@@ -1,5 +1,8 @@
 var webGLStart = (function(){
-  var gl, time = 0, timeInc = 0.05, shaderProgram;
+  var gl, time = 0, timeInc = 0.05, shaderProgram, 
+      mvMatrix = mat4.create(), pMatrix = mat4.create(), 
+      squareVertexPositionBuffer;
+
   function initGL(canvas) {
     try {
       gl = canvas.getContext("experimental-webgl");
@@ -47,8 +50,6 @@ var webGLStart = (function(){
     return shader;
   }
 
-
-
   function initShaders() {
     var fragmentShader = getShader(gl, "shader-fs");
     var vertexShader = getShader(gl, "shader-vs");
@@ -73,28 +74,14 @@ var webGLStart = (function(){
   }
 
 
-  var mvMatrix = mat4.create();
-  var pMatrix = mat4.create();
 
   function setMatrixUniforms() {
     gl.uniformMatrix4fv(shaderProgram.pMatrixUniform, false, pMatrix);
     gl.uniformMatrix4fv(shaderProgram.mvMatrixUniform, false, mvMatrix);
   }
 
-  var triangleVertexPositionBuffer;
-  var squareVertexPositionBuffer;
 
   function initBuffers() {
-    triangleVertexPositionBuffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, triangleVertexPositionBuffer);
-    var vertices = [
-      0.0,  1.0,  0.0,
-      -1.0, -1.0,  0.0,
-      1.0, -1.0,  0.0
-    ];
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.STATIC_DRAW);
-    triangleVertexPositionBuffer.itemSize = 3;
-    triangleVertexPositionBuffer.numItems = 3;
 
     squareVertexPositionBuffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, squareVertexPositionBuffer);

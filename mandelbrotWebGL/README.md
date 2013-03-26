@@ -1,1 +1,1 @@
-This snapshot added requestAnimFrame, and a 'time' uniform. The fragment shader uses 'time' to oscillate the value of the red channel.
+This snapshot provides the fragment shader with (x,y) coordinates that vary from -1 to 1. These are illustrated by assigning green to x and blue to y.
