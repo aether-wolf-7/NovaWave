@@ -1,5 +1,5 @@
 var webGLStart = (function(){
-  var gl;
+  var gl, time = 0, timeInc = 0.05, shaderProgram;
   function initGL(canvas) {
     try {
       gl = canvas.getContext("experimental-webgl");
@@ -48,7 +48,6 @@ var webGLStart = (function(){
   }
 
 
-  var shaderProgram;
 
   function initShaders() {
     var fragmentShader = getShader(gl, "shader-fs");
@@ -70,6 +69,7 @@ var webGLStart = (function(){
 
     shaderProgram.pMatrixUniform = gl.getUniformLocation(shaderProgram, "uPMatrix");
     shaderProgram.mvMatrixUniform = gl.getUniformLocation(shaderProgram, "uMVMatrix");
+    shaderProgram.timeUniform = gl.getUniformLocation(shaderProgram, "time");
   }
 
 
@@ -124,8 +124,14 @@ var webGLStart = (function(){
                            squareVertexPositionBuffer.itemSize, 
                            gl.FLOAT, false, 0, 0);
     setMatrixUniforms();
+    gl.uniform1f(shaderProgram.timeUniform, time);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, squareVertexPositionBuffer.numItems);
   }
+
+  function incrementSimulation(){
+    time += timeInc;
+  }
+
   function webGLStart() {
     var canvas = document.getElementById("canvas");
     initGL(canvas);
@@ -135,7 +141,11 @@ var webGLStart = (function(){
     gl.clearColor(0.0, 0.0, 0.0, 1.0);
     gl.enable(gl.DEPTH_TEST);
 
-    drawScene();
+    (function animloop(){
+      requestAnimFrame(animloop);
+      drawScene();
+      incrementSimulation();
+    })();
   }
   return webGLStart;
 })();
