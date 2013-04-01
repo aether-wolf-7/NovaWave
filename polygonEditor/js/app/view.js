@@ -1,9 +1,9 @@
 define(['app/model'], function(model){
-  var c = canvas.getContext('2d'),
-      radius = 10;
+  var c = canvas.getContext('2d');
 
   function render(){
-    var prev;
+    var prev = model.last();
+    c.clearRect(0, 0, canvas.width, canvas.height);
     model.each(function(curr){
       if(prev){
         c.beginPath();
@@ -19,7 +19,8 @@ define(['app/model'], function(model){
 
   function renderVertex(vertex){
     var x = vertex.get('x'),
-        y = vertex.get('y');
+        y = vertex.get('y'),
+        radius = vertex.radius;
     c.beginPath();
     c.arc(x, y, radius, 0, 2 * Math.PI);
     c.closePath();
@@ -27,5 +28,6 @@ define(['app/model'], function(model){
   }
 
   model.on('add', render);
+  model.on('remove', render);
   model.on('change', render);
 });
