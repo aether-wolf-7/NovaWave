@@ -2,18 +2,17 @@ define(['app/model'], function(model){
   var c = canvas.getContext('2d');
 
   function render(){
-    var prev = model.last();
     c.clearRect(0, 0, canvas.width, canvas.height);
-    model.each(function(curr){
-      if(prev){
-        c.beginPath();
-        c.moveTo(prev.get('x'), prev.get('y'));
-        c.lineTo(curr.get('x'), curr.get('y'));
-        c.closePath();
-        c.stroke();
-      }
-      prev = curr;
+    c.beginPath();
+    var prev = model.last();
+    c.moveTo(prev.get('x'), prev.get('y'));
+    model.each(function(vertex){
+      c.lineTo(vertex.get('x'), vertex.get('y'));
     });
+    c.closePath();
+    c.fillStyle = 'gray';
+    c.fill();
+    c.stroke();
     model.each(renderVertex);
   }
 
@@ -24,6 +23,7 @@ define(['app/model'], function(model){
     c.beginPath();
     c.arc(x, y, radius, 0, 2 * Math.PI);
     c.closePath();
+    c.fillStyle = 'black';
     c.fill();
   }
 
