@@ -12,12 +12,18 @@
           $scope.names.push($scope.enteredName);
           $scope.enteredName = '';
         };
+
+        $scope.removeName = function(name) {
+          var i = $scope.names.indexOf(name);
+          $scope.names.splice(i, 1);
+        };
       });
     </script>
   </head>
   <body ng-controller="NameCtrl">
     <ul>
-      <li ng-repeat="name in names">{{name}}</li>
+      <li ng-repeat="name in names">{{name}}
+      <a href="" ng-click="removeName(name)">remove</a></li>
     </ul>
     <form ng-submit="addName()">
       <input type="text" ng-model="enteredName">
