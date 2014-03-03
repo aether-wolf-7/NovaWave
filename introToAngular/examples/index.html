@@ -4,7 +4,15 @@
     <title>HTML Starter</title>
   </head>
   <body>
-    Name:<input type="text"/>
+    Name:<input id="textInput" type="text"/>
     Hello world!
+
+    <script>
+      var textInputElement = document.getElementById('textInput');
+
+      textInputElement.addEventListener('keyup', function(){
+        console.log('Got keyup event.');
+      });
+    </script>
   </body>
 </html>
