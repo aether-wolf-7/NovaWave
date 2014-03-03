@@ -1,1 +1,1 @@
-Hello Angular! Binding a text field to a simple template.
+Starter HTML page with a text input
