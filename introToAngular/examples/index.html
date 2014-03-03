@@ -1,19 +1,16 @@
 <html>
   <head>
     <meta charset="utf-8">
-    <title>DIY One-way Data Binding</title>
+    <title>DIY One-way Data Binding with jQuery</title>
+    <script src="http://code.jquery.com/jquery-2.0.3.min.js"></script>
   </head>
   <body>
     Name:<input id="textInput" type="text"/>
     Hello <span id="nameDiv"></span>!
 
     <script>
-      var textInputElement = document.getElementById('textInput'),
-          nameDivElement = document.getElementById('nameDiv');
-
-      textInputElement.addEventListener('keyup', function(){
-        var text = textInputElement.value;
-        nameDivElement.innerHTML = text;
+      $('#textInput').on('keyup', function(){
+        $('#nameDiv').html($('#textInput').val());
       });
     </script>
   </body>
