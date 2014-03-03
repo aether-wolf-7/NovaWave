@@ -6,20 +6,13 @@
     <script>
       var nameApp = angular.module('nameApp', []);
       nameApp.controller('NameCtrl', function ($scope){
-        $scope.firstName = 'John';
-
-        setTimeout(function(){
-          $scope.lastName = 'Smith';
-          $scope.$apply();
-        }, 1000);
+        $scope.names = ['Larry', 'Curly', 'Moe'];
       });
     </script>
   </head>
   <body ng-controller="NameCtrl">
-    First name:<input ng-model="firstName" type="text"/>
-    <br>
-    Last name:<input ng-model="lastName" type="text"/>
-    <br>
-    Hello {{firstName}} {{lastName}}
+    <ul>
+      <li ng-repeat="name in names">{{name}}</li>
+    </ul>
   </body>
 </html>
