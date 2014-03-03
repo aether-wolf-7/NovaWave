@@ -6,7 +6,8 @@
 
  * Facilitate building [single page applications](http://en.wikipedia.org/wiki/Single-page_application)
    * Page never reloads
- * Based on [Model View Controller](http://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller)
+   * No server-side page rendering
+ * Based on the [Model View Controller](http://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) concept
  * Provide solutions for:
    * Routing - handling updates to the URL hash fragment
    * Templating - dynamically creating and updating HTML based on templates and models
@@ -40,6 +41,9 @@ Birds-eye-view:
 
 Introductory tutorials and guides:
 
+ * [Angular Developer Guide Conceptual Overview](http://docs.angularjs.org/guide/concepts)
+   * Enumerates fundamental concepts
+   * Provides several code examples
  * [Official Angular Tutorial](http://docs.angularjs.org/tutorial)
    * Useful to read through
    * Emphasizes testing
@@ -55,3 +59,10 @@ Design and implementation of Angular:
    * Discusses the high-level goals of Angular
  * [Bringing Angular Apps to Life with Animation by Miško Hevery](https://www.youtube.com/watch?v=cF_JsA9KsDM)
  * [Google I/O 2013 - Design Decisions in AngularJS](https://www.youtube.com/watch?v=HCR7i5F5L8c)
+
+## Examples
+
+ * [example01](./examples/example01) - Hello Angular - binding a text box to a template
+ * [example02](./examples/example02) - synchronizing two text boxes
+
+by [Curran Kelleher](https://github.com/curran/portfolio) March 2014
