@@ -19,7 +19,7 @@
         <th>Country</th>
         <th>Population</th>
       </tr>
-      <tr ng-repeat="country in countries | filter:query">
+      <tr ng-repeat="country in countries | filter:query | orderBy:'population'">
         <td>{{country.name}}</td>
         <td>{{country.population}}</td>
       </tr>
