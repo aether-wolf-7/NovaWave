@@ -11,6 +11,7 @@
         });
 
         $scope.sortField = 'population';
+        $scope.reverse = true;
       });
     </script>
   </head>
@@ -18,10 +19,10 @@
     Search:<input ng-model="query" type="text"/>
     <table>
       <tr>
-        <th><a href="" ng-click="sortField = 'name'">Country</a></th>
-        <th><a href="" ng-click="sortField = 'population'">Population</a></th>
+        <th><a href="" ng-click="sortField ='name'; reverse = !reverse">Country</a></th>
+        <th><a href="" ng-click="sortField = 'population'; reverse = !reverse">Population</a></th>
       </tr>
-      <tr ng-repeat="country in countries | filter:query | orderBy:sortField">
+      <tr ng-repeat="country in countries | filter:query | orderBy:sortField:reverse">
         <td>{{country.name}}</td>
         <td>{{country.population}}</td>
       </tr>
