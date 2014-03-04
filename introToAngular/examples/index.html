@@ -23,7 +23,7 @@
       </tr>
       <tr ng-repeat="country in countries">
         <td>{{country.name}}</td>
-        <td>{{country.population}}</td>
+        <td>{{country.population | number }}</td>
         <td><img ng-src="{{country.flagURL}}" width="100"></img></td>
         <td>{{country.capital}}</td>
         <td>{{country.gdp | currency }}</td>
