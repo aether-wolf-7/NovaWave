@@ -9,22 +9,20 @@
         $http.get('countries.json').success(function(data) {
           $scope.countries = data;
         });
-
-        $scope.sortField = 'population';
-        $scope.reverse = true;
       });
     </script>
   </head>
   <body ng-controller="CountryCtrl">
-    Search:<input ng-model="query" type="text"/>
     <table>
       <tr>
-        <th><a href="" ng-click="sortField ='name'; reverse = !reverse">Country</a></th>
-        <th><a href="" ng-click="sortField = 'population'; reverse = !reverse">Population</a></th>
+        <th>Country</th>
+        <th>Population</th>
+        <th>Flag</th>
       </tr>
-      <tr ng-repeat="country in countries | filter:query | orderBy:sortField:reverse">
+      <tr ng-repeat="country in countries">
         <td>{{country.name}}</td>
         <td>{{country.population}}</td>
+        <td><img src="{{country.flagURL}}" width="100"></img></td>
       </tr>
     </table>
   </body>
