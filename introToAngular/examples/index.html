@@ -26,7 +26,7 @@
         <td>{{country.population}}</td>
         <td><img ng-src="{{country.flagURL}}" width="100"></img></td>
         <td>{{country.capital}}</td>
-        <td>{{country.gdp}}</td>
+        <td>{{country.gdp | currency }}</td>
       </tr>
     </table>
   </body>
