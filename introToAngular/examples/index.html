@@ -15,8 +15,15 @@
     </script>
   </head>
   <body ng-controller="CountryCtrl">
-    <ul>
-      <li ng-repeat="country in countries">{{country.name}} - population {{country.population}}</li>
-    </ul>
+    <table>
+      <tr>
+        <th>Country</th>
+        <th>Population</th>
+      </tr>
+      <tr ng-repeat="country in countries">
+        <td>{{country.name}}</td>
+        <td>{{country.population}}</td>
+      </tr>
+    </table>
   </body>
 </html>
