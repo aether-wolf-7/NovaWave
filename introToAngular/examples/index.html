@@ -5,12 +5,10 @@
     <script src="http://cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.1/angular.min.js"></script>
     <script>
       var countryApp = angular.module('countryApp', []);
-      countryApp.controller('CountryCtrl', function ($scope){
-        $scope.countries = [
-          {"name": "China", "population": 1359821000},
-          {"name": "India", "population": 1205625000},
-          {"name": "United States of America","population": 312247000}
-        ];
+      countryApp.controller('CountryCtrl', function ($scope, $http){
+        $http.get('countries.json').success(function(data) {
+          $scope.countries = data;
+        });
       });
     </script>
   </head>
