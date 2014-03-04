@@ -18,11 +18,13 @@
         <th>Country</th>
         <th>Population</th>
         <th>Flag</th>
+        <th>Capital</th>
       </tr>
       <tr ng-repeat="country in countries">
         <td>{{country.name}}</td>
         <td>{{country.population}}</td>
         <td><img ng-src="{{country.flagURL}}" width="100"></img></td>
+        <td>{{country.capital}}</td>
       </tr>
     </table>
   </body>
