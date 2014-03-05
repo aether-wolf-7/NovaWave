@@ -22,9 +22,18 @@
           });
       });
 
-      countryApp.controller('CountryListCtrl', function ($scope, $http){
-        $http.get('countries.json').success(function(data) {
-          $scope.countries = data;
+      countryApp.factory('countries', function($http){
+        return {
+          list: function(callback){
+            $http.get('countries.json').success(callback);
+          }
+        };
+      });
+
+      countryApp.controller('CountryListCtrl', function ($scope, $http, countries){
+        countries.list(function(countries) {
+          console.log("here");
+          $scope.countries = countries;
         });
       });
 
