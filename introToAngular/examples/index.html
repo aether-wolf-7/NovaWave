@@ -56,6 +56,10 @@
           $scope.country = country;
         });
       });
+
+      countryApp.filter('encodeURI', function(){
+        return window.encodeURI;
+      });
     </script>
   </head>
   <body>
