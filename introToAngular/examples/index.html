@@ -23,12 +23,24 @@
       });
 
       countryApp.factory('countries', function($http){
+
+        var cachedData;
+
+        function getData(callback){
+          if(cachedData) {
+            callback(cachedData);
+          } else {
+            $http.get('countries.json').success(function(data){
+              cachedData = data;
+              callback(data);
+            });
+          }
+        }
+
         return {
-          list: function(callback){
-            $http.get('countries.json').success(callback);
-          },
+          list: getData,
           find: function(name, callback){
-            $http.get('countries.json').success(function(data) {
+            getData(function(data) {
               var country = data.filter(function(entry){
                 return entry.name === name;
               })[0];
