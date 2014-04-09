@@ -48,12 +48,13 @@ function BarChart(div){
        .attr("height", size.height);
   });
 
-  when(['size', 'margin', 'data'], function (size, margin, data) {
+  when(['size', 'margin'], function (size, margin) {
+    model.set('width', size.width - margin.left - margin.right);
+    model.set('height', size.height - margin.top - margin.bottom);
+  });
 
-    // TODO add (width, height) as computed properties
-    var width = size.width - margin.left - margin.right,
-        height = size.height - margin.top - margin.bottom,
-        bars;
+  when(['width', 'height', 'data'], function (width, height, data) {
+    var bars;
 
     console.log('Updating visualization');
 
@@ -63,6 +64,7 @@ function BarChart(div){
     y.range([height, 0]);
 
     xAxisG
+      // TODO this should only be set when height changes
       .attr("transform", "translate(0," + height + ")")
       .call(xAxis);
 
