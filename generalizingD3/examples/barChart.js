@@ -1,6 +1,5 @@
 function BarChart(div){
-  var margin = {top: 20, right: 20, bottom: 30, left: 40},
-      x = d3.scale.ordinal(),
+  var x = d3.scale.ordinal(),
       y = d3.scale.linear(),
       xAxis = d3.svg.axis()
         .scale(x)
@@ -23,10 +22,9 @@ function BarChart(div){
         // TODO move axis label into the model
         .text("Frequency"),
 
-      model = new Backbone.Model();
-
-  // TODO move margin into the model
-  g.attr("transform", "translate(" + margin.left + "," + margin.top + ")");
+      model = new Backbone.Model({
+        margin: {top: 20, right: 20, bottom: 30, left: 40}
+      });
  
   function when(dependencies, func){
     var callFunc = _.debounce(function () {
@@ -41,12 +39,16 @@ function BarChart(div){
     });
   }
 
+  when(['margin'], function (margin) {
+    g.attr("transform", "translate(" + margin.left + "," + margin.top + ")");
+  });
+
   when(['size'], function (size) {
     svg.attr("width", size.width)
        .attr("height", size.height);
   });
 
-  when(['size', 'data'], function (size, data) {
+  when(['size', 'margin', 'data'], function (size, margin, data) {
 
     // TODO add (width, height) as computed properties
     var width = size.width - margin.left - margin.right,
