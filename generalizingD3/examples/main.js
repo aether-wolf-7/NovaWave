@@ -7,23 +7,15 @@
     return d;
   }, function(error, data) {
 
-    // Reset data each second
-    setInterval(function () {
+    // Set the data
+    barChart.set('data', data);
 
-      // Include each element with a 50% chance.
-      var randomSample = data.filter(function(d){
-        return Math.random() < 0.5;
-      });
+    // Set size once to initialize
+    setSizeFromDiv();
 
-      barChart.set('data', randomSample);
-    }, 1000);
+    // Set size on resize
+    window.addEventListener('resize', setSizeFromDiv);
   });
-
-  // Set size once to initialize
-  setSizeFromDiv();
-
-  // Set size on resize
-  window.addEventListener('resize', setSizeFromDiv);
 
   function setSizeFromDiv(){
     barChart.set('size', {

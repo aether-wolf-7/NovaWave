@@ -52,7 +52,12 @@ function BarChart(div){
         height,
         bars;
 
+    console.log('Responding to "change:size change:data"');
+    console.log('  size = ' + size);
+    console.log('  data = ' + data);
+
     if(size && data){
+      console.log('Updating visualization');
       x.domain(data.map(function(d) { return d.letter; }));
       y.domain([0, d3.max(data, function(d) { return d.frequency; })]);
 
