@@ -23,13 +23,12 @@ function BarChart(div){
         .text("Frequency"),
 
       data;
-  
-  // Fetch the data
-  d3.tsv("data.tsv", type, function(error, newData) {
+
+  function setData(newData){
     data = newData;
     update();
-  });
-
+  }
+  
   // Responds to changes in the data or size.
   function update(){
     var outerWidth = div.clientWidth,
@@ -72,10 +71,8 @@ function BarChart(div){
     }
   }
 
-  function type(d) {
-    d.frequency = +d.frequency;
-    return d;
-  }
-
-  return { update: update };
+  return {
+    update: update,
+    setData: setData
+  };
 }
