@@ -18,12 +18,11 @@ function BarChart(div){
         .attr("transform", "rotate(-90)")
         .attr("y", 6)
         .attr("dy", ".71em")
-        .style("text-anchor", "end")
-        // TODO move axis label into the model
-        .text("Frequency"),
+        .style("text-anchor", "end");
 
       model = new Backbone.Model({
-        margin: {top: 20, right: 20, bottom: 30, left: 40}
+        margin: {top: 20, right: 20, bottom: 30, left: 40},
+        yLabel: "Frequency"
       });
  
   function when(dependencies, func){
@@ -38,6 +37,10 @@ function BarChart(div){
       model.on('change:' + property, callFunc);
     });
   }
+
+  when(['yLabel'], function(yLabel){
+    yAxisLabel.text(yLabel);
+  });
 
   when(['margin'], function (margin) {
     g.attr("transform", "translate(" + margin.left + "," + margin.top + ")");
@@ -54,14 +57,11 @@ function BarChart(div){
   });
 
   when(['height'], function (height) {
-    console.log("updating X axis transform");
     xAxisG.attr("transform", "translate(0," + height + ")");
   });
 
   when(['width', 'height', 'data'], function (width, height, data) {
     var bars;
-
-    console.log('Updating visualization');
 
     x.domain(data.map(function(d) { return d.letter; }));
     y.domain([0, d3.max(data, function(d) { return d.frequency; })]);
@@ -69,25 +69,14 @@ function BarChart(div){
     y.range([height, 0]);
 
     xAxisG.call(xAxis);
-
     yAxisG.call(yAxis);
 
-    // Create the D3 selection with data binding
     bars = g.selectAll(".bar").data(data);
-
-    // Enter: stuff that happens only once when DOM elements are created.
-    // Should be independent of data and visualization size.
     bars.enter().append("rect").attr("class", "bar");
-
-    // Update: stuff that may happen many times,
-    // and may change based on the data or visualization size.
     bars.attr("x", function(d) { return x(d.letter); })
         .attr("width", x.rangeBand())
         .attr("y", function(d) { return y(d.frequency); })
         .attr("height", function(d) { return height - y(d.frequency); });
-
-    // Exit: stuff that happens when the number of data elements decreases
-    // and there are extra DOM elements left over. In this case, just remove them.
     bars.exit().remove();
   });
 

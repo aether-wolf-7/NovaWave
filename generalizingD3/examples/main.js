@@ -24,4 +24,8 @@
     });
   }
 
+  setTimeout(function () {
+    barChart.set('yLabel', 'Hello!');
+  }, 1000);
+
 }());
