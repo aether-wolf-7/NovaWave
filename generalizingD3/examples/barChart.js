@@ -68,6 +68,10 @@ function BarChart(div){
           .attr("width", x.rangeBand())
           .attr("y", function(d) { return y(d.frequency); })
           .attr("height", function(d) { return height - y(d.frequency); });
+
+      // Exit: stuff that happens when the number of data elements decreases
+      // and there are extra DOM elements left over. In this case, just remove them.
+      bars.exit().remove();
     }
   }
 
