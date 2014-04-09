@@ -19,6 +19,14 @@
     }, 1000);
   });
 
-  window.addEventListener('resize', barChart.update);
+  // Set size once to initialize
+  setSizeFromDiv();
+
+  // Set size on resize
+  window.addEventListener('resize', setSizeFromDiv);
+
+  function setSizeFromDiv(){
+    barChart.setSize(div.clientWidth, div.clientHeight);
+  }
 
 }());

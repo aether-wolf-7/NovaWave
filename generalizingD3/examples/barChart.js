@@ -22,30 +22,44 @@ function BarChart(div){
         .style("text-anchor", "end")
         .text("Frequency"),
 
-      data;
+      // These variables are the "model" of the visualization,
+      // the things that can change at any moment from external events.
+      data,
+      outerWidth,
+      outerHeight;
 
+  // setData and setSize update the "model"
   function setData(newData){
     data = newData;
+    update();
+  }
+
+  function setSize(newOuterWidth, newOuterHeight){
+    outerWidth = newOuterWidth;
+    outerHeight = newOuterHeight;
     update();
   }
   
   // Responds to changes in the data or size.
   function update(){
-    var outerWidth = div.clientWidth,
-        outerHeight = div.clientHeight,
-        width = outerWidth - margin.left - margin.right,
-        height = outerHeight - margin.top - margin.bottom,
-        bars;
+    var bars;
 
-    y.range([height, 0]);
-    x.rangeRoundBands([0, width], .1);
+    // The following code depends on (outerWidth, outerHeight)
+    if(outerWidth && outerHeight){
+      width = outerWidth - margin.left - margin.right,
+      height = outerHeight - margin.top - margin.bottom,
 
-    svg.attr("width", outerWidth)
-       .attr("height", outerHeight);
+      y.range([height, 0]);
+      x.rangeRoundBands([0, width], .1);
 
-    g.attr("transform", "translate(" + margin.left + "," + margin.top + ")");
+      svg.attr("width", outerWidth)
+         .attr("height", outerHeight);
 
-    if(data){
+      g.attr("transform", "translate(" + margin.left + "," + margin.top + ")");
+    }
+
+    // The following code depends on (outerWidth, outerHeight, data)
+    if(outerWidth && outerHeight && data){
       x.domain(data.map(function(d) { return d.letter; }));
       y.domain([0, d3.max(data, function(d) { return d.frequency; })]);
 
@@ -76,7 +90,7 @@ function BarChart(div){
   }
 
   return {
-    update: update,
+    setSize: setSize,
     setData: setData
   };
 }
