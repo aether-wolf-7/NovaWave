@@ -20,77 +20,70 @@ function BarChart(div){
         .attr("y", 6)
         .attr("dy", ".71em")
         .style("text-anchor", "end")
+        // TODO move axis label into the model
         .text("Frequency"),
 
       model = new Backbone.Model();
 
-  // The following code depends on "size" from the model.
-  model.on('change:size', _.debounce(function () {
-    var size = model.get('size'),
-        width,
-        height;
+  // TODO move margin into the model
+  g.attr("transform", "translate(" + margin.left + "," + margin.top + ")");
+ 
+  function when(dependencies, func){
+    var callFunc = _.debounce(function () {
+      var args = dependencies.map(model.get, model);
+      if(!_.some(args, _.isUndefined)){
+        func.apply(null, args);
+      }
+    }, 0);
+    callFunc();
+    dependencies.forEach(function (property) {
+      model.on('change:' + property, callFunc);
+    });
+  }
 
-    if(size){
-      width = size.width - margin.left - margin.right,
-      height = size.height - margin.top - margin.bottom,
+  when(['size'], function (size) {
+    svg.attr("width", size.width)
+       .attr("height", size.height);
+  });
 
+  when(['size', 'data'], function (size, data) {
 
-      svg.attr("width", outerWidth)
-         .attr("height", outerHeight);
-
-      g.attr("transform", "translate(" + margin.left + "," + margin.top + ")");
-    }
-  }, 0));
-
-  // The following code depends on "size" and "data" from the model
-  model.on('change:size change:data', _.debounce(function (){
-    var size = model.get('size'),
-        data = model.get('data'),
-        width,
-        height,
+    // TODO add (width, height) as computed properties
+    var width = size.width - margin.left - margin.right,
+        height = size.height - margin.top - margin.bottom,
         bars;
 
-    console.log('Responding to "change:size change:data"');
-    console.log('  size = ' + size);
-    console.log('  data = ' + data);
+    console.log('Updating visualization');
 
-    if(size && data){
-      console.log('Updating visualization');
+    x.domain(data.map(function(d) { return d.letter; }));
+    y.domain([0, d3.max(data, function(d) { return d.frequency; })]);
+    x.rangeRoundBands([0, width], .1);
+    y.range([height, 0]);
 
-      // TODO eliminate this duplicated code
-      width = size.width - margin.left - margin.right,
-      height = size.height - margin.top - margin.bottom,
+    xAxisG
+      .attr("transform", "translate(0," + height + ")")
+      .call(xAxis);
 
-      x.domain(data.map(function(d) { return d.letter; }));
-      y.domain([0, d3.max(data, function(d) { return d.frequency; })]);
-      x.rangeRoundBands([0, width], .1);
-      y.range([height, 0]);
+    yAxisG.call(yAxis);
 
-      xAxisG
-        .attr("transform", "translate(0," + height + ")")
-        .call(xAxis);
+    // Create the D3 selection with data binding
+    bars = g.selectAll(".bar").data(data);
 
-      yAxisG.call(yAxis);
+    // Enter: stuff that happens only once when DOM elements are created.
+    // Should be independent of data and visualization size.
+    bars.enter().append("rect").attr("class", "bar");
 
-      // Create the D3 selection with data binding
-      bars = g.selectAll(".bar").data(data);
+    // Update: stuff that may happen many times,
+    // and may change based on the data or visualization size.
+    bars.attr("x", function(d) { return x(d.letter); })
+        .attr("width", x.rangeBand())
+        .attr("y", function(d) { return y(d.frequency); })
+        .attr("height", function(d) { return height - y(d.frequency); });
 
-      // Enter: stuff that happens only once when DOM elements are created.
-      // Should be independent of data and visualization size.
-      bars.enter().append("rect").attr("class", "bar");
-
-      // Update: stuff that may happen many times,
-      // and may change based on the data or visualization size.
-      bars.attr("x", function(d) { return x(d.letter); })
-          .attr("width", x.rangeBand())
-          .attr("y", function(d) { return y(d.frequency); })
-          .attr("height", function(d) { return height - y(d.frequency); });
-
-      // Exit: stuff that happens when the number of data elements decreases
-      // and there are extra DOM elements left over. In this case, just remove them.
-      bars.exit().remove();
-    }
-  }, 0));
+    // Exit: stuff that happens when the number of data elements decreases
+    // and there are extra DOM elements left over. In this case, just remove them.
+    bars.exit().remove();
+  });
 
   return model;
 }
