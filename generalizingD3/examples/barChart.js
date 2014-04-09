@@ -13,8 +13,7 @@ function BarChart(div){
         .attr('dy', '.71em')
         .style('text-anchor', 'end'),
       model = new Backbone.Model({
-        margin: {top: 20, right: 20, bottom: 30, left: 40},
-        yLabel: 'Frequency'
+        margin: {top: 20, right: 20, bottom: 30, left: 40}
       });
 
   model.when('yLabel', yAxisLabel.text, yAxisLabel);
@@ -37,11 +36,11 @@ function BarChart(div){
     xAxisG.attr('transform', 'translate(0,' + height + ')');
   });
 
-  model.when(['width', 'height', 'data'], function (width, height, data) {
+  model.when(['width', 'height', 'data', 'barField', 'heightField'], function (width, height, data, barField, heightField) {
     var bars;
 
-    x.domain(data.map(function(d) { return d.letter; }));
-    y.domain([0, d3.max(data, function(d) { return d.frequency; })]);
+    x.domain(data.map(function(d) { return d[barField]; }));
+    y.domain([0, d3.max(data, function(d) { return d[heightField]; })]);
     x.rangeRoundBands([0, width], .1);
     y.range([height, 0]);
 
@@ -50,10 +49,10 @@ function BarChart(div){
 
     bars = g.selectAll('.bar').data(data);
     bars.enter().append('rect').attr('class', 'bar');
-    bars.attr('x', function(d) { return x(d.letter); })
+    bars.attr('x', function(d) { return x(d[barField]); })
         .attr('width', x.rangeBand())
-        .attr('y', function(d) { return y(d.frequency); })
-        .attr('height', function(d) { return height - y(d.frequency); });
+        .attr('y', function(d) { return y(d[heightField]); })
+        .attr('height', function(d) { return height - y(d[heightField]); });
     bars.exit().remove();
   });
   return model;

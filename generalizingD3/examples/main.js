@@ -2,6 +2,12 @@
   var div = document.getElementById('barChartContainer'),
       barChart = BarChart(div);
 
+  barChart.set({
+    yLabel: 'Frequency',
+    barField: 'char',
+    heightField: 'freq'
+  });
+
   d3.tsv("data.tsv", function (d) {
     d.frequency = +d.frequency;
     return d;
@@ -23,9 +29,4 @@
       height: div.clientHeight
     });
   }
-
-  setTimeout(function () {
-    barChart.set('yLabel', 'Hello!');
-  }, 1000);
-
 }());
