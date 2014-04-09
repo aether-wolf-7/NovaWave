@@ -22,21 +22,14 @@ function BarChart(div){
         .style("text-anchor", "end")
         .text("Frequency"),
 
-      // These variables are the "model" of the visualization,
-      // the things that can change at any moment from external events.
       model = new Backbone.Model();
 
-  model.on('change', update);
-
-  // Responds to changes in the data or size.
-  function update(){
+  // The following code depends on "size" from the model.
+  model.on('change:size', function () {
     var size = model.get('size'),
-        data = model.get('data'),
         width,
-        height,
-        bars;
+        height;
 
-    // The following code depends on "size" from the model.
     if(size){
       width = size.width - margin.left - margin.right,
       height = size.height - margin.top - margin.bottom,
@@ -49,11 +42,23 @@ function BarChart(div){
 
       g.attr("transform", "translate(" + margin.left + "," + margin.top + ")");
     }
+  });
 
-    // The following code depends on "size" and "data" from the model
+  // The following code depends on "size" and "data" from the model
+  model.on('change:size change:data', function (){
+    var size = model.get('size'),
+        data = model.get('data'),
+        width,
+        height,
+        bars;
+
     if(size && data){
       x.domain(data.map(function(d) { return d.letter; }));
       y.domain([0, d3.max(data, function(d) { return d.frequency; })]);
+
+      // TODO eliminate this duplicated code
+      width = size.width - margin.left - margin.right,
+      height = size.height - margin.top - margin.bottom,
 
       xAxisG
         .attr("transform", "translate(0," + height + ")")
@@ -79,7 +84,7 @@ function BarChart(div){
       // and there are extra DOM elements left over. In this case, just remove them.
       bars.exit().remove();
     }
-  }
+  });
 
   return model;
 }
