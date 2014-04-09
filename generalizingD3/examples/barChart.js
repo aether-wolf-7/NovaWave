@@ -25,11 +25,11 @@ function BarChart(div){
         yLabel: "Frequency"
       });
  
-  function when(dependencies, func){
+  function when(dependencies, func, thisArg){
     var callFunc = _.debounce(function () {
       var args = dependencies.map(model.get, model);
       if(!_.some(args, _.isUndefined)){
-        func.apply(null, args);
+        func.apply(thisArg, args);
       }
     }, 0);
     callFunc();
@@ -38,9 +38,7 @@ function BarChart(div){
     });
   }
 
-  when(['yLabel'], function(yLabel){
-    yAxisLabel.text(yLabel);
-  });
+  when(['yLabel'], yAxisLabel.text, yAxisLabel);
 
   when(['margin'], function (margin) {
     g.attr("transform", "translate(" + margin.left + "," + margin.top + ")");
