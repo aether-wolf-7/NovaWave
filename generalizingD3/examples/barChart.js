@@ -53,6 +53,11 @@ function BarChart(div){
     model.set('height', size.height - margin.top - margin.bottom);
   });
 
+  when(['height'], function (height) {
+    console.log("updating X axis transform");
+    xAxisG.attr("transform", "translate(0," + height + ")");
+  });
+
   when(['width', 'height', 'data'], function (width, height, data) {
     var bars;
 
@@ -63,10 +68,7 @@ function BarChart(div){
     x.rangeRoundBands([0, width], .1);
     y.range([height, 0]);
 
-    xAxisG
-      // TODO this should only be set when height changes
-      .attr("transform", "translate(0," + height + ")")
-      .call(xAxis);
+    xAxisG.call(xAxis);
 
     yAxisG.call(yAxis);
 

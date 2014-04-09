@@ -24,9 +24,4 @@
     });
   }
 
-  setInterval(function () {
-    var random = Math.random() * 100;
-    barChart.set('margin', {top: random, right: random, bottom: random, left: random});
-  }, 500);
-
 }());
