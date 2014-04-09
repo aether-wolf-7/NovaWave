@@ -25,7 +25,7 @@ function BarChart(div){
       model = new Backbone.Model();
 
   // The following code depends on "size" from the model.
-  model.on('change:size', function () {
+  model.on('change:size', _.debounce(function () {
     var size = model.get('size'),
         width,
         height;
@@ -42,10 +42,10 @@ function BarChart(div){
 
       g.attr("transform", "translate(" + margin.left + "," + margin.top + ")");
     }
-  });
+  }));
 
   // The following code depends on "size" and "data" from the model
-  model.on('change:size change:data', function (){
+  model.on('change:size change:data', _.debounce(function (){
     var size = model.get('size'),
         data = model.get('data'),
         width,
@@ -89,7 +89,7 @@ function BarChart(div){
       // and there are extra DOM elements left over. In this case, just remove them.
       bars.exit().remove();
     }
-  });
+  }));
 
   return model;
 }
