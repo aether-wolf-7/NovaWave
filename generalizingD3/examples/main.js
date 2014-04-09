@@ -15,7 +15,7 @@
         return Math.random() < 0.5;
       });
 
-      barChart.setData(randomSample);
+      barChart.set('data', randomSample);
     }, 1000);
   });
 
@@ -26,7 +26,10 @@
   window.addEventListener('resize', setSizeFromDiv);
 
   function setSizeFromDiv(){
-    barChart.setSize(div.clientWidth, div.clientHeight);
+    barChart.set('size', {
+      width: div.clientWidth,
+      height: div.clientHeight
+    });
   }
 
 }());

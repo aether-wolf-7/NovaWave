@@ -24,30 +24,22 @@ function BarChart(div){
 
       // These variables are the "model" of the visualization,
       // the things that can change at any moment from external events.
-      data,
-      outerWidth,
-      outerHeight;
+      model = new Backbone.Model();
 
-  // setData and setSize update the "model"
-  function setData(newData){
-    data = newData;
-    update();
-  }
+  model.on('change', update);
 
-  function setSize(newOuterWidth, newOuterHeight){
-    outerWidth = newOuterWidth;
-    outerHeight = newOuterHeight;
-    update();
-  }
-  
   // Responds to changes in the data or size.
   function update(){
-    var bars;
+    var size = model.get('size'),
+        data = model.get('data'),
+        width,
+        height,
+        bars;
 
-    // The following code depends on (outerWidth, outerHeight)
-    if(outerWidth && outerHeight){
-      width = outerWidth - margin.left - margin.right,
-      height = outerHeight - margin.top - margin.bottom,
+    // The following code depends on "size" from the model.
+    if(size){
+      width = size.width - margin.left - margin.right,
+      height = size.height - margin.top - margin.bottom,
 
       y.range([height, 0]);
       x.rangeRoundBands([0, width], .1);
@@ -58,8 +50,8 @@ function BarChart(div){
       g.attr("transform", "translate(" + margin.left + "," + margin.top + ")");
     }
 
-    // The following code depends on (outerWidth, outerHeight, data)
-    if(outerWidth && outerHeight && data){
+    // The following code depends on "size" and "data" from the model
+    if(size && data){
       x.domain(data.map(function(d) { return d.letter; }));
       y.domain([0, d3.max(data, function(d) { return d.frequency; })]);
 
@@ -89,8 +81,5 @@ function BarChart(div){
     }
   }
 
-  return {
-    setSize: setSize,
-    setData: setData
-  };
+  return model;
 }
