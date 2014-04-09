@@ -26,6 +26,9 @@ function BarChart(div){
       });
  
   function when(dependencies, func, thisArg){
+    if(!(dependencies instanceof Array)) {
+      dependencies = [dependencies];
+    }
     var callFunc = _.debounce(function () {
       var args = dependencies.map(model.get, model);
       if(!_.some(args, _.isUndefined)){
@@ -38,13 +41,13 @@ function BarChart(div){
     });
   }
 
-  when(['yLabel'], yAxisLabel.text, yAxisLabel);
+  when('yLabel', yAxisLabel.text, yAxisLabel);
 
-  when(['margin'], function (margin) {
+  when('margin', function (margin) {
     g.attr("transform", "translate(" + margin.left + "," + margin.top + ")");
   });
 
-  when(['size'], function (size) {
+  when('size', function (size) {
     svg.attr("width", size.width)
        .attr("height", size.height);
   });
@@ -54,7 +57,7 @@ function BarChart(div){
     model.set('height', size.height - margin.top - margin.bottom);
   });
 
-  when(['height'], function (height) {
+  when('height', function (height) {
     xAxisG.attr("transform", "translate(0," + height + ")");
   });
 
