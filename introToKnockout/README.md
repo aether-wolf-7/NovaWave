@@ -18,6 +18,17 @@
 
  * [Durandal.js](http://durandaljs.com/) A complete Single Page App framework built on Knockout, [Require.js](http://requirejs.org/) and [JQuery](http://jquery.com/)
 
+## Examples
+
+ * Illustrate Knockout features in small increments
+ * Meant to be as simple as possible (e.g. no [Bootstrap](http://getbootstrap.com/) or [Grunt](http://gruntjs.com/))
+ * Check out the [example viewer](http://curran.github.io/screencasts/introToKnockout/exampleViewer)
+
+Listing of all examples:
+
+ * [Example 1](https://github.com/curran/screencasts/tree/gh-pages/introToAngular/examples/snapshots/snapshot01) - ([run it!](http://curran.github.io/screencasts/introToAngular/examples/snapshots/snapshot01) | [index.html](https://github.com/curran/screencasts/tree/gh-pages/introToAngular/examples/snapshots/snapshot01/index.html)) - Starter HTML page with a text input
+ * [Example 2](https://github.com/curran/screencasts/tree/gh-pages/introToAngular/examples/snapshots/snapshot02) - ([run it!](http://curran.github.io/screencasts/introToAngular/examples/snapshots/snapshot02) | [index.html](https://github.com/curran/screencasts/tree/gh-pages/introToAngular/examples/snapshots/snapshot02/index.html)) - 
+
 # Sources
 
  * [Rich Web UIs with Knockout.js - Steven Sanderson](https://www.youtube.com/watch?v=MNiUcuo3Wio) - A brief introduction to Knockout by its creator Steven Sanderson
