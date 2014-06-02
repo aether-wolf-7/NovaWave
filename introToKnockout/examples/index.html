@@ -1,19 +1,15 @@
 <html>
   <head>
     <meta charset="utf-8">
-    <title>DIY One-way Data Binding</title>
+    <title>Hello Knockout</title>
+    <script src="http://cdnjs.cloudflare.com/ajax/libs/knockout/3.1.0/knockout-min.js"></script>
   </head>
   <body>
-    Name:<input id="textInput" type="text"/>
-    Hello <span id="nameDiv"></span>!
-
+    Name:<input data-bind="value: name"/>
+    Hello <span data-bind="text: name"> </span>!
     <script>
-      var textInputElement = document.getElementById('textInput'),
-          nameDivElement = document.getElementById('nameDiv');
-
-      textInputElement.addEventListener('keyup', function(){
-        var text = textInputElement.value;
-        nameDivElement.innerHTML = text;
+      ko.applyBindings({
+        name: ko.observable("World")
       });
     </script>
   </body>
