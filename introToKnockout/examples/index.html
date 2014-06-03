@@ -7,9 +7,17 @@
     <ul data-bind="foreach: names">
       <li data-bind="text: $data"></li>
     </ul>
+    <form data-bind="submit: addName">
+      <input type="text" data-bind="value: enteredName">
+      <input type="submit" value="add">
+    </form>
     <script>
       var viewModel = {
-        names: ko.observableArray(["Larry", "Curly", "Moe"])
+        names: ko.observableArray(["Larry", "Curly", "Moe"]),
+        enteredName: ko.observable(""),
+        addName: function () {
+          viewModel.names.push(viewModel.enteredName());
+        }
       };
       ko.applyBindings(viewModel);
     </script>
