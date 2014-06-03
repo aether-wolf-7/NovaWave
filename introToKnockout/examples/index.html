@@ -4,12 +4,20 @@
     <script src="http://cdnjs.cloudflare.com/ajax/libs/knockout/3.1.0/knockout-min.js"></script>
   </head>
   <body>
-    <ul data-bind="foreach: countries">
-      <li>
-        <span data-bind="text: name"></span> - 
-        <span data-bind="text: population"></span>
-      </li>
-    </ul>
+    <table>
+      <thead>
+        <tr>
+          <th>Country</th>
+          <th>Population</th>
+        </tr>
+      </thead>
+      <tbody data-bind="foreach: countries">
+        <tr>
+          <td data-bind="text: name"></td>
+          <td data-bind="text: population"></td>
+        </tr>
+      </tbody>
+    </table>
     <script>
       var viewModel = {
         countries: ko.observableArray([
