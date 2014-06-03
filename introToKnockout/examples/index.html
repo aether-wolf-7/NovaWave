@@ -21,19 +21,18 @@
       </tbody>
     </table>
     <script>
-      var viewModel = {
-        countries: ko.observableArray(),
-        query: ko.observable(""),
-
-        // Breaks because the function is evaluated immediately,
-        // before viewModel is defined.
-        filteredCountries: ko.computed(function () {
-          var lowerCaseQuery = viewModel.query().toLowerCase();
-          return viewModel.countries().filter(function (country) {
+      function ViewModel () {
+        this.countries = ko.observableArray();
+        this.query = ko.observable("");
+        this.filteredCountries = ko.computed(function () {
+          var lowerCaseQuery = this.query().toLowerCase();
+          return this.countries().filter(function (country) {
             return country.name.toLowerCase().indexOf(lowerCaseQuery) >= 0;
           });
-        })
-      };
+        }, this);
+      }
+      
+      var viewModel = new ViewModel();
 
       ko.applyBindings(viewModel);
 
