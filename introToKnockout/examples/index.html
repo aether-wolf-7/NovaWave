@@ -5,7 +5,10 @@
   </head>
   <body>
     <ul data-bind="foreach: names">
-      <li data-bind="text: $data"></li>
+      <li>
+        <span data-bind="text: $data"></span>
+        <a href="" data-bind="click: $parent.removeName">remove</a>
+      </li>
     </ul>
     <form data-bind="submit: addName">
       <input type="text" data-bind="value: enteredName">
@@ -18,6 +21,9 @@
         addName: function () {
           viewModel.names.push(viewModel.enteredName());
           viewModel.enteredName("");
+        },
+        removeName: function (name) {
+          viewModel.names.remove(name);
         }
       };
       ko.applyBindings(viewModel);
