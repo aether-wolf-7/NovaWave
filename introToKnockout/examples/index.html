@@ -17,6 +17,7 @@
         enteredName: ko.observable(""),
         addName: function () {
           viewModel.names.push(viewModel.enteredName());
+          viewModel.enteredName("");
         }
       };
       ko.applyBindings(viewModel);
