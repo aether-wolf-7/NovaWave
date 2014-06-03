@@ -5,6 +5,7 @@
     <script src="http://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
   </head>
   <body>
+    Search:<input type="text" data-bind="value: query, valueUpdate: 'keyup'">
     <table>
       <thead>
         <tr>
@@ -21,7 +22,8 @@
     </table>
     <script>
       var viewModel = {
-        countries: ko.observableArray()
+        countries: ko.observableArray(),
+        query: ko.observable("")
       };
 
       ko.applyBindings(viewModel);
