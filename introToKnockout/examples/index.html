@@ -1,18 +1,18 @@
 <html>
   <head>
     <meta charset="utf-8">
-    <title>Getting and setting observables</title>
+    <title>Subscribing to observables</title>
     <script src="http://cdnjs.cloudflare.com/ajax/libs/knockout/3.1.0/knockout-min.js"></script>
   </head>
   <body>
     <script>
       var observable = ko.observable("Foo");
+      
+      observable.subscribe(function (newValue) {
+        console.log(newValue);
+      });
 
-      console.log(observable()); // Prints "Foo"
-
-      observable("Bar");
-
-      console.log(observable()); // Prints "Bar"
+      observable("Bar"); // Causes subscriber to print "Bar"
     </script>
   </body>
 </html>
