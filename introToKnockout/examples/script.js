@@ -1,8 +1,13 @@
 var ViewModel = function () {
-  this.firstName = ko.observable("John");
-  this.lastName = ko.observable("Doe");
-  this.fullName = ko.computed(function () {
-    return this.firstName() + this.lastName;
-  }, this);
+  var firstName = ko.observable("John"),
+      lastName = ko.observable("Doe"),
+      fullName = ko.computed(function () {
+        return firstName() + lastName();
+      });
+  return {
+    firstName: firstName,
+    lastName: lastName,
+    fullName: fullName
+  };
 };
-ko.applyBindings(new ViewModel());
+ko.applyBindings(ViewModel());
