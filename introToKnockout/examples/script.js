@@ -1,10 +1,10 @@
-var viewModel = {
-  firstName: ko.observable("John"),
-  lastName: ko.observable("Doe"),
-
-  // Breaks because the function is evaluated before viewModel is defined
-  fullName: ko.computed(function () {
-    return viewModel.firstName() + viewModel.lastName;
-  })
+var ViewModel = function () {
+  this.firstName = ko.observable("John");
+  this.lastName = ko.observable("Doe");
+  this.fullName = ko.computed(function () {
+   
+    // breaks because "this" is not bound properly
+    return this.firstName() + this.lastName;
+  });
 };
-ko.applyBindings(viewModel);
+ko.applyBindings(new ViewModel());
