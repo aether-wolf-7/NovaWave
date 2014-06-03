@@ -4,11 +4,14 @@
     <script src="http://cdnjs.cloudflare.com/ajax/libs/knockout/3.1.0/knockout-min.js"></script>
   </head>
   <body>
+    <ul data-bind="foreach: names">
+      <li data-bind="text: $data"></li>
+    </ul>
     <script>
-      var list = ko.observableArray(["Larry", "Curly"]);
-      list.push("Moe");
-      console.log(list().length); // Prints 3
-      console.log(list()[2]); // Prints "Moe"
+      var viewModel = {
+        names: ko.observableArray(["Larry", "Curly", "Moe"])
+      };
+      ko.applyBindings(viewModel);
     </script>
   </body>
 </html>
