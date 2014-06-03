@@ -1,4 +1,5 @@
 var viewModel = {
-  name: ko.observable("World")
+  firstName: ko.observable("John"),
+  lastName: ko.observable("Doe")
 };
 ko.applyBindings(viewModel);

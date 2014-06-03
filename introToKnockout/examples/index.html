@@ -4,10 +4,9 @@
     <script src="http://cdnjs.cloudflare.com/ajax/libs/knockout/3.1.0/knockout-min.js"></script>
   </head>
   <body>
-    Name:<input data-bind="value: name, valueUpdate: 'keyup'"/><br>
-    Name:<input data-bind="value: name, valueUpdate: 'keyup'"/><br>
-    Name:<input data-bind="value: name, valueUpdate: 'keyup'"/><br>
-    Hello <span data-bind="text: name"></span>!
+    First name:<input data-bind="value: firstName, valueUpdate: 'keyup'"/><br>
+    Last name:<input data-bind="value: lastName, valueUpdate: 'keyup'"/><br>
+    Hello <span data-bind="text: firstName"></span> <span data-bind="text: lastName"></span>!
     <script src="script.js"></script>
   </body>
 </html>
