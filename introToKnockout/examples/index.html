@@ -4,9 +4,11 @@
     <script src="http://cdnjs.cloudflare.com/ajax/libs/knockout/3.1.0/knockout-min.js"></script>
   </head>
   <body>
-    First name:<input data-bind="value: firstName, valueUpdate: 'keyup'"/><br>
-    Last name:<input data-bind="value: lastName, valueUpdate: 'keyup'"/><br>
-    Hello <span data-bind="text: firstName"></span> <span data-bind="text: lastName"></span>!
-    <script src="script.js"></script>
+    <script>
+      var list = ko.observableArray(["Larry", "Curly"]);
+      list.push("Moe");
+      console.log(list().length); // Prints 3
+      console.log(list()[2]); // Prints "Moe"
+    </script>
   </body>
 </html>
