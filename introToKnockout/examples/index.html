@@ -2,6 +2,7 @@
   <head>
     <meta charset="utf-8">
     <script src="http://cdnjs.cloudflare.com/ajax/libs/knockout/3.1.0/knockout-min.js"></script>
+    <script src="http://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
   </head>
   <body>
     <table>
@@ -20,13 +21,14 @@
     </table>
     <script>
       var viewModel = {
-        countries: ko.observableArray([
-          {"name": "China", "population": 1359821000},
-          {"name": "India", "population": 1205625000},
-          {"name": "United States of America","population": 312247000}
-        ])
+        countries: ko.observableArray()
       };
+
       ko.applyBindings(viewModel);
+
+      $.getJSON("countries.json", function (data) {
+        viewModel.countries(data);
+      });
     </script>
   </body>
 </html>
