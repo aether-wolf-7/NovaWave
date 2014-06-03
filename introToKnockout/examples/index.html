@@ -13,7 +13,7 @@
           <th>Population</th>
         </tr>
       </thead>
-      <tbody data-bind="foreach: filteredCountries">
+      <tbody data-bind="foreach: sortedCountries">
         <tr>
           <td data-bind="text: name"></td>
           <td data-bind="text: population"></td>
@@ -25,10 +25,17 @@
       var viewModel = {};
       viewModel.countries = ko.observableArray();
       viewModel.query = ko.observable("");
+
       viewModel.filteredCountries = ko.computed(function () {
         var lowerCaseQuery = viewModel.query().toLowerCase();
         return viewModel.countries().filter(function (country) {
           return country.name.toLowerCase().indexOf(lowerCaseQuery) >= 0;
+        });
+      });
+
+      viewModel.sortedCountries = ko.computed(function () {
+        return viewModel.filteredCountries().sort(function (a, b) {
+          return a.population < b.population ? -1 : 1;
         });
       });
 
@@ -37,6 +44,7 @@
       $.getJSON("countries.json", function (data) {
         viewModel.countries(data);
       });
+
     </script>
   </body>
 </html>
