@@ -4,27 +4,19 @@
     <script src="http://cdnjs.cloudflare.com/ajax/libs/knockout/3.1.0/knockout-min.js"></script>
   </head>
   <body>
-    <ul data-bind="foreach: names">
+    <ul data-bind="foreach: countries">
       <li>
-        <span data-bind="text: $data"></span>
-        <a href="" data-bind="click: $parent.removeName">remove</a>
+        <span data-bind="text: name"></span> - 
+        <span data-bind="text: population"></span>
       </li>
     </ul>
-    <form data-bind="submit: addName">
-      <input type="text" data-bind="value: enteredName">
-      <input type="submit" value="add">
-    </form>
     <script>
       var viewModel = {
-        names: ko.observableArray(["Larry", "Curly", "Moe"]),
-        enteredName: ko.observable(""),
-        addName: function () {
-          viewModel.names.push(viewModel.enteredName());
-          viewModel.enteredName("");
-        },
-        removeName: function (name) {
-          viewModel.names.remove(name);
-        }
+        countries: ko.observableArray([
+          {"name": "China", "population": 1359821000},
+          {"name": "India", "population": 1205625000},
+          {"name": "United States of America","population": 312247000}
+        ])
       };
       ko.applyBindings(viewModel);
     </script>
