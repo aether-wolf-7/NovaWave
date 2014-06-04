@@ -9,8 +9,8 @@
     <table>
       <thead>
         <tr>
-          <th><a href="#" data-bind="click: function () { sortField('name') }">Country</a></th>
-          <th><a href="#" data-bind="click: function () { sortField('population') }">Population</a></th>
+          <th><a href="#" data-bind="click: sortField.bind(null, 'name')">Country</a></th>
+          <th><a href="#" data-bind="click: sortField.bind(null, 'population')">Population</a></th>
         </tr>
       </thead>
       <tbody data-bind="foreach: sortedCountries">
