@@ -9,8 +9,8 @@
     <table>
       <thead>
         <tr>
-          <th>Country</th>
-          <th>Population</th>
+          <th><a href="#" data-bind="click: sortField('name')">Country</a></th>
+          <th><a href="#" data-bind="click: sortField('population')">Population</a></th>
         </tr>
       </thead>
       <tbody data-bind="foreach: sortedCountries">
@@ -25,6 +25,7 @@
       var viewModel = {};
       viewModel.countries = ko.observableArray();
       viewModel.query = ko.observable("");
+      viewModel.sortField = ko.observable("population");
 
       viewModel.filteredCountries = ko.computed(function () {
         var lowerCaseQuery = viewModel.query().toLowerCase();
@@ -34,8 +35,9 @@
       });
 
       viewModel.sortedCountries = ko.computed(function () {
+        var sortField = viewModel.sortField();
         return viewModel.filteredCountries().sort(function (a, b) {
-          return a.population < b.population ? -1 : 1;
+          return a[sortField] < b[sortField] ? -1 : 1;
         });
       });
 
