@@ -26,9 +26,11 @@
       viewModel.countries = ko.observableArray();
       viewModel.query = ko.observable("");
       viewModel.sortField = ko.observable("population");
+      viewModel.reverse = ko.observable(true);
 
       viewModel.updateSort = function (data, event) {
         viewModel.sortField(event.target.getAttribute("sortField"));
+        viewModel.reverse(!viewModel.reverse());
       }
 
       viewModel.filteredCountries = ko.computed(function () {
@@ -40,8 +42,10 @@
 
       viewModel.sortedCountries = ko.computed(function () {
         var sortField = viewModel.sortField();
+            invert = viewModel.reverse() ? 1 : -1;
         return viewModel.filteredCountries().sort(function (a, b) {
-          return a[sortField] < b[sortField] ? -1 : 1;
+          var comparison = a[sortField] < b[sortField] ? -1 : 1;
+          return comparison * invert;
         });
       });
 
