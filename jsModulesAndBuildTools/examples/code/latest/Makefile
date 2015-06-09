@@ -8,7 +8,7 @@ all: $(GENERATED_FILES)
 clean:
 	rm -f -- $(GENERATED_FILES)
 
-# Depends on having esperanto command installed, with the command:
-# npm install esperanto -g
+# Depends on having jspm command installed, with the command:
+# npm install jspm -g
 main-bundle.js: main.js
-	esperanto --type umd --name main --input $^ --output $@ --bundle
+	jspm bundle-sfx main main-bundle.js
