@@ -1,88 +1,145 @@
 (function e(t,n,r){function s(o,u){if(!n[o]){if(!t[o]){var a=typeof require=="function"&&require;if(!u&&a)return a(o,!0);if(i)return i(o,!0);var f=new Error("Cannot find module '"+o+"'");throw f.code="MODULE_NOT_FOUND",f}var l=n[o]={exports:{}};t[o][0].call(l.exports,function(e){var n=t[o][1][e];return s(n?n:e)},l,l.exports,e,t,n,r)}return n[o].exports}var i=typeof require=="function"&&require;for(var o=0;o<r.length;o++)s(r[o]);return s})({1:[function(require,module,exports){
-(function (global){
-var Model = require("model-js");
-var d3 = (typeof window !== "undefined" ? window['d3'] : typeof global !== "undefined" ? global['d3'] : null);
 var Chiasm = require("chiasm");
-var ChiasmComponent = require("chiasm-component");
-var ChiasmLayout = require("chiasm-layout");
-
-function MyComponent(){
-
-  var my = new ChiasmComponent({
-    color: "white"
-  });
-
-  var svg = d3.select(my.initSVG());
-  var rect = svg.append("rect");
-
-  my.when("box", function (box){
-    svg .attr("width", box.width).attr("height", box.height);
-    rect.attr("width", box.width).attr("height", box.height);
-  });
-
-  my.when("color", function (color){
-    rect.attr("fill", color);
-  });
-
-  rect.on("click", function (){
-    var r = function (){ return Math.floor(Math.random() * 256); };
-    my.color = "rgb(" + r() + "," + r() + "," + r() + ")";
-  });
-  
-  return my;
-}
 
 function myApp(){
   var chiasm = new Chiasm();
 
-  chiasm.plugins.myPlugin = MyComponent;
-  chiasm.plugins.layout = ChiasmLayout;
+  chiasm.plugins.myPlugin = require("./myComponent");
+  chiasm.plugins.layout = require("chiasm-layout");
 
   chiasm.setConfig({
     "layout": {
       "plugin": "layout",
       "state": {
         "containerSelector": "#container",
-        "layout": {
-          "orientation": "vertical",
-          "children": [
-            "A", {
-              "orientation": "horizontal",
-              "children": [
-                "B", {
-                  "orientation": "vertical",
-                  "children": [ "C", "D" ]
-                },
-                "E"
-              ]
-            }
-          ]
-        }
+        "layout": "myComponent"
       }
     },
-    "A": { "plugin": "myPlugin" },
-    "B": {
-      "plugin": "myPlugin",
-      "state": { "color": "#a8f0ff" }
-    },
-    "C": {
-      "plugin": "myPlugin",
-      "state": { "color": "#ffe2a8" }
-    },
-    "D": {
-      "plugin": "myPlugin",
-      "state": { "color": "#99e2c8" }
-    },
-    "E": {
-      "plugin": "myPlugin",
-      "state": { "color": "#a8ffd0" }
-    }
+    "myComponent": { "plugin": "myPlugin" }
   });
 }
 myApp();
 
+},{"./myComponent":2,"chiasm":12,"chiasm-layout":4}],2:[function(require,module,exports){
+(function (global){
+var ChiasmComponent = require("chiasm-component");
+var Model = require("model-js");
+var d3 = (typeof window !== "undefined" ? window['d3'] : typeof global !== "undefined" ? global['d3'] : null);
+
+function backgroundRect(my, svg){
+  my.addPublicProperty("backgroundRectColor", "white");
+  var rect = svg.append("rect");
+
+  my.when("box", function (box){
+    rect.attr("width", box.width).attr("height", box.height);
+  });
+
+  my.when("backgroundRectColor", function (color){
+    rect.attr("fill", color);
+  });
+
+  rect.on("click", function (){
+    var r = function (){ return Math.floor(Math.random() * 256); };
+    my.backgroundRectColor = "rgb(" + r() + "," + r() + "," + r() + ")";
+  });
+}
+
+function marginConvention(my, svg){
+  var g = svg.append("g");
+
+  my.addPublicProperty("margin", {top: 20, right: 20, bottom: 50, left: 20});
+
+  my.when(["box", "margin"], function (box, margin){
+    my.width = box.width - margin.left - margin.right;
+    my.height = box.height - margin.top - margin.bottom;
+    g.attr("transform", "translate(" + margin.left + "," + margin.top + ")");
+  });
+
+  return g;
+}
+
+function marginRect(my, g){
+  my.addPublicProperty("marginRectColor", "lightgray");
+  var rect = g.append("rect");
+
+  my.when(["width", "height"], function (width, height){
+    rect.attr("width", width).attr("height", height);
+  });
+
+  my.when("marginRectColor", function (color){
+    rect.attr("fill", color);
+  });
+
+  rect.on("click", function (){
+    var r = function (){ return Math.floor(Math.random() * 256); };
+    my.marginRectColor = "rgb(" + r() + "," + r() + "," + r() + ")";
+  });
+}
+
+function xScaleLinear(my){
+  var scale = d3.scale.linear();
+  my.addPublicProperty("xScaleDomain", [0, 1000]);
+  my.when(["xScaleDomain", "width"], function (xScaleDomain, width){
+    my.xScale = scale.domain(xScaleDomain).range([0, width]);
+  });
+}
+
+function xAxis(my, g){
+  var axisG = g.append("g").attr("class", "x axis");
+  var axis = d3.svg.axis();
+
+  my.addPublicProperty("xAxisTickDensity", 70);
+
+  my.when(["xScale", "xAxisTickDensity", "width"], function (xScale, xAxisTickDensity, width){
+    axis.scale(xScale).ticks(width / xAxisTickDensity)
+    axisG.call(axis);
+  });
+
+  my.when("height", function (height){
+    axisG.attr("transform", "translate(0," + height + ")");
+  });
+
+  return axisG;
+}
+
+function xAxisLabel(my, xAxisG){
+  var label = xAxisG.append("text").attr("class", "x axis-label");
+  my.addPublicProperty("xAxisLabelText", "X Axis Label");
+  my.addPublicProperty("xAxisLabelTextOffset", 43);
+
+  my.when("xAxisLabelText", function (xAxisLabelText){
+    label.text(xAxisLabelText);
+  });
+
+  my.when("xAxisLabelTextOffset", function (xAxisLabelTextOffset){
+    label.attr("y", xAxisLabelTextOffset);
+  });
+
+  my.when("width", function (width){
+    label.attr("x", width / 2);
+  });
+}
+
+function MyComponent(){
+
+  var my = new ChiasmComponent();
+  var svg = d3.select(my.initSVG());
+  backgroundRect(my, svg);
+  var g = marginConvention(my, svg);
+  marginRect(my, g);
+
+  xScaleLinear(my);
+
+  var xAxisG = xAxis(my, g);
+  xAxisLabel(my, xAxisG);
+  
+  return my;
+}
+
+module.exports = MyComponent;
+
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{"chiasm":11,"chiasm-component":2,"chiasm-layout":3,"model-js":14}],2:[function(require,module,exports){
+},{"chiasm-component":3,"model-js":15}],3:[function(require,module,exports){
 // chiasm-component.js
 // github.com/chiasm-project/chiasm-component
 //
@@ -150,7 +207,7 @@ function ChiasmComponent (publicProperties){
 
 module.exports = ChiasmComponent;
 
-},{"model-js":14}],3:[function(require,module,exports){
+},{"model-js":15}],4:[function(require,module,exports){
 // chiasm-layout.js
 // github.com/chiasm-project/chiasm-layout
 //
@@ -164,7 +221,7 @@ ChiasmLayout.computeLayout = computeLayout;
 
 module.exports = ChiasmLayout;
 
-},{"./src/computeLayout":5,"./src/layout":6}],4:[function(require,module,exports){
+},{"./src/computeLayout":6,"./src/layout":7}],5:[function(require,module,exports){
 (function (global){
 /**
  * @license
@@ -12519,7 +12576,7 @@ module.exports = ChiasmLayout;
 }.call(this));
 
 }).call(this,typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : typeof window !== "undefined" ? window : {})
-},{}],5:[function(require,module,exports){
+},{}],6:[function(require,module,exports){
 // This function computes the nested box layout from a tree data structure.
 //
 // Takes as input the following arguments:
@@ -12699,7 +12756,7 @@ function quantize(box){
 
 module.exports = computeLayout;
 
-},{}],6:[function(require,module,exports){
+},{}],7:[function(require,module,exports){
 var ChiasmComponent = require("chiasm-component");
 var None = require("model-js").None;
 var computeLayout = require("./computeLayout");
@@ -12863,9 +12920,9 @@ function Layout(chiasm){
 }
 module.exports = Layout;
 
-},{"./computeLayout":5,"chiasm-component":2,"d3":13,"lodash":4,"model-js":14}],7:[function(require,module,exports){
-arguments[4][4][0].apply(exports,arguments)
-},{"dup":4}],8:[function(require,module,exports){
+},{"./computeLayout":6,"chiasm-component":3,"d3":14,"lodash":5,"model-js":15}],8:[function(require,module,exports){
+arguments[4][5][0].apply(exports,arguments)
+},{"dup":5}],9:[function(require,module,exports){
 // Methods for creating and serializing Action objects.  These are used to
 // express differences between configurations.
 //
@@ -12914,7 +12971,7 @@ var Action = {
 
 module.exports = Action;
 
-},{}],9:[function(require,module,exports){
+},{}],10:[function(require,module,exports){
 // This function computes the difference ("diff") between two configurations.
 // The diff is returned as an array of Action objects.
 
@@ -12979,7 +13036,7 @@ function configDiff(oldConfig, newConfig){
 }
 module.exports = configDiff;
 
-},{"./action":8,"lodash":7}],10:[function(require,module,exports){
+},{"./action":9,"lodash":8}],11:[function(require,module,exports){
 // All error message strings are kept track of here.
 var ErrorMessages = {
 
@@ -13003,7 +13060,7 @@ var ErrorMessages = {
 };
 module.exports = ErrorMessages;
 
-},{}],11:[function(require,module,exports){
+},{}],12:[function(require,module,exports){
 // chiasm.js
 // github.com/chiasm-project/chiasm
 //
@@ -13398,7 +13455,7 @@ Chiasm.Action = Action;
 // Return the Chiasm constructor function as this AMD module.
 module.exports = Chiasm;
 
-},{"./action":8,"./config-diff":9,"./error-messages":10,"./queue":12,"lodash":7,"model-js":14}],12:[function(require,module,exports){
+},{"./action":9,"./config-diff":10,"./error-messages":11,"./queue":13,"lodash":8,"model-js":15}],13:[function(require,module,exports){
 // An asynchronous batch queue for processing Actions using Promises.
 // Draws from https://www.promisejs.org/patterns/#all
 //
@@ -13426,7 +13483,7 @@ function Queue(process){
 }
 module.exports = Queue;
 
-},{}],13:[function(require,module,exports){
+},{}],14:[function(require,module,exports){
 !function() {
   var d3 = {
     version: "3.5.6"
@@ -22931,7 +22988,7 @@ module.exports = Queue;
   if (typeof define === "function" && define.amd) define(d3); else if (typeof module === "object" && module.exports) module.exports = d3;
   this.d3 = d3;
 }();
-},{}],14:[function(require,module,exports){
+},{}],15:[function(require,module,exports){
 // ModelJS v0.2.1
 //
 // https://github.com/curran/model
