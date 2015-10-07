@@ -1,4 +1,5 @@
 var d3 = require("d3");
+var Model = require("model-js");
 
 function marginConvention(my, svg){
   var g = svg.append("g");
@@ -30,6 +31,14 @@ function xScaleOrdinal(my){
     my.xScale = scale
       .domain(xScaleDomain)
       .rangeBands([0, width], xScaleRangePadding);
+  });
+}
+
+function xScaleTime(my){
+  var scale = d3.time.scale();
+  my.addPublicProperty("xScaleDomain", [0, 1000]);
+  my.when(["xScaleDomain", "width"], function (xScaleDomain, width){
+    my.xScale = scale.domain(xScaleDomain).range([0, width]);
   });
 }
 
@@ -105,13 +114,44 @@ function yAxisLabel(my, yAxisG){
   });
 }
 
+function xBrush(my, g){
+
+  var brush = d3.svg.brush();
+  var brushG = g.append("g").attr("class", "brush");
+
+  my.addPublicProperty("brushEnabled", false);
+
+  brush.on("brush", function () {
+    my.brushIntervalX = brush.empty() ? my.xScale.domain() : brush.extent();
+  });
+
+  my.when(["xScale", "height"], function (xScale, height){
+    brush.x(xScale);
+    brushG.call(brush);
+
+    brushG.selectAll("rect")
+      .attr("y", 0)
+      .attr("height", height);
+
+  });
+
+  my.when("brushEnabled", function (brushEnabled){
+    brushG.remove();
+    if(brushEnabled){
+      g.node().appendChild(brushG.node());
+    }
+  });
+}
+
 module.exports = {
   marginConvention: marginConvention,
   xScaleLinear: xScaleLinear,
   xScaleOrdinal: xScaleOrdinal,
+  xScaleTime: xScaleTime,
   yScaleLinear: yScaleLinear,
   xAxis: xAxis,
   xAxisLabel: xAxisLabel,
   yAxis: yAxis,
-  yAxisLabel: yAxisLabel
+  yAxisLabel: yAxisLabel,
+  xBrush: xBrush
 };

@@ -7,35 +7,66 @@ function myApp(){
   chiasm.plugins.links = require("chiasm-links");
   chiasm.plugins.dsvDataset = require("chiasm-dsv-dataset");
 
-  chiasm.plugins.myPlugin = require("./myComponent");
+  chiasm.plugins.lineChart = require("./lineChart");
 
   chiasm.setConfig({
     "layout": {
       "plugin": "layout",
       "state": {
         "containerSelector": "#container",
-        "layout": "myComponent"
+        "layout": {
+          "orientation": "vertical",
+          "children": [
+            "focusLineChart",
+            "contextLineChart"
+          ]
+        },
+        "sizes": {
+          "focusLineChart": {
+            "size": 2
+          }
+        }
       }
     },
-    "myComponent": {
-      "plugin": "myPlugin",
-      "state": {
-        "xAxisLabelText": "Name",
-        "xColumn": "name",
-        "yAxisLabelText": "Amount",
-        "yColumn": "amount"
-      }
-    },
-    "myDataLoader": {
+    "lineChartDataLoader": {
       "plugin": "dsvDataset",
       "state": {
-        "path": "barChartData"
+        "path": "lineChartData"
+      }
+    },
+    "focusLineChart": {
+      "plugin": "lineChart",
+      "state": {
+        "xAxisLabelText": "Time",
+        "xColumn": "timestamp",
+        "yAxisLabelText": "Temperature",
+        "yColumn": "temperature",
+        "xAxisLabelTextOffset": 32,
+        "yAxisLabelTextOffset": 30,
+        "margin": { top: 0, right: 20, bottom: 35, left: 50 }
+      }
+    },
+    "contextLineChart": {
+      "plugin": "lineChart",
+      "state": {
+        "xAxisLabelText": "Time",
+        "xColumn": "timestamp",
+        "yAxisLabelText": "Temperature",
+        "yColumn": "temperature",
+        "xAxisLabelTextOffset": 32,
+        "yAxisLabelTextOffset": 30,
+        "margin": { top: 0, right: 20, bottom: 35, left: 50 },
+        "brushEnabled": true
       }
     },
     "myLinks": {
       "plugin": "links",
       "state": {
-        "bindings": ["myDataLoader.data -> myComponent.data"]
+        "bindings": [
+          "lineChartDataLoader.data -> focusLineChart.data",
+          "lineChartDataLoader.data -> contextLineChart.data",
+          "contextLineChart.brushIntervalX -> focusLineChart.xScaleDomain"
+        ]
       }
     }
   });
